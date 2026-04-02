@@ -1,0 +1,33 @@
+{
+  "servicos": [
+    {
+      "titulo": "Regularização Ambiental",
+      "descricao": "Licenciamento, CAR, outorga, adequação de propriedades e conformidade ambiental com segurança técnica."
+    },
+    {
+      "titulo": "Geoprocessamento",
+      "descricao": "Mapeamentos ambientais, análises geoespaciais, delimitação de áreas e geração de mapas com alta precisão."
+    },
+    {
+      "titulo": "Consultoria Agroambiental",
+      "descricao": "Planos, estudos e suporte técnico especializado para produtores rurais, empreendimentos e áreas em regularização."
+    }
+  ],
+  "projetos": [
+    {
+      "titulo": "Projeto Café Sustentável",
+      "descricao": "Licenciamento, adequação ambiental e recuperação de áreas de preservação em propriedade cafeeira.",
+      "imagem": "img/projeto-cafe.jpg"
+    },
+    {
+      "titulo": "Mapeamento de Bacia",
+      "descricao": "Levantamento geoespacial e análise ambiental de microbacia hidrográfica para planejamento territorial.",
+      "imagem": "img/projeto-bacia.jpg"
+    },
+    {
+      "titulo": "Implantação de SAF",
+      "descricao": "Desenvolvimento de sistema agroflorestal em propriedade familiar com foco em produção e conservação.",
+      "imagem": "img/projeto-saf.jpg"
+    }
+  ]
+}
