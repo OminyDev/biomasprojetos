@@ -1,91 +1,174 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const navToggle = document.querySelector(".nav-toggle");
-  const navList = document.querySelector(".nav-list");
-  const icon = navToggle.querySelector("i");
+// ANIMAÇÃO DE ENTRADA DOS ELEMENTOS
 
-  navToggle.addEventListener("click", () => {
-    navList.classList.toggle("active");
+const elements = document.querySelectorAll(
+".service-card, .info-card, .about-text, .about-images, .numbers div"
+);
 
-    if (navList.classList.contains("active")) {
-      icon.classList.remove("fa-bars");
-      icon.classList.add("fa-times");
-    } else {
-      icon.classList.remove("fa-times");
-      icon.classList.add("fa-bars");
-    }
-  });
 
-  document.querySelectorAll(".nav-list a").forEach(link => {
-    link.addEventListener("click", () => {
-      navList.classList.remove("active");
-      icon.classList.remove("fa-times");
-      icon.classList.add("fa-bars");
-    });
-  });
+const observer = new IntersectionObserver((entries)=>{
 
-  const servicosContainer = document.getElementById("servicos-container");
-  const projetosContainer = document.getElementById("projetos-container");
 
-  fetch("data/database.json")
-    .then(response => response.json())
-    .then(data => {
-      const icones = [
-        "fa-solid fa-leaf",
-        "fa-solid fa-map-location-dot",
-        "fa-solid fa-tractor",
-        "fa-solid fa-seedling",
-        "fa-solid fa-earth-americas"
-      ];
+entries.forEach(entry=>{
 
-      data.servicos.forEach((item, index) => {
-        const card = document.createElement("div");
-        card.classList.add("servico-card", "reveal");
 
-        card.innerHTML = `
-          <div class="servico-icon">
-            <i class="${icones[index % icones.length]}"></i>
-          </div>
-          <h3>${item.titulo}</h3>
-          <p>${item.descricao}</p>
-        `;
+if(entry.isIntersecting){
 
-        servicosContainer.appendChild(card);
-      });
 
-      data.projetos.forEach(item => {
-        const card = document.createElement("div");
-        card.classList.add("projeto-card", "reveal");
+entry.target.classList.add("show");
 
-        card.innerHTML = `
-          <img src="${item.imagem}" alt="${item.titulo}">
-          <h3>${item.titulo}</h3>
-          <p>${item.descricao}</p>
-        `;
 
-        projetosContainer.appendChild(card);
-      });
+}
 
-      iniciarAnimacoes();
-    })
-    .catch(error => {
-      console.error("Erro ao carregar o JSON:", error);
-    });
 
-  function iniciarAnimacoes() {
-    const elements = document.querySelectorAll(".reveal");
+});
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
-      });
-    }, {
-      threshold: 0.15
-    });
 
-    elements.forEach(el => observer.observe(el));
-  }
+},
+{
+threshold:0.15
+});
 
-  iniciarAnimacoes();
+
+
+elements.forEach(element=>{
+
+
+element.classList.add("hidden");
+
+
+observer.observe(element);
+
+
+});
+
+
+
+
+
+// HEADER DINÂMICO AO ROLAR
+
+
+const header = document.querySelector(".header");
+
+
+window.addEventListener("scroll",()=>{
+
+
+if(window.scrollY > 80){
+
+
+header.style.background="#031b0c";
+
+
+header.style.boxShadow="0 5px 20px rgba(0,0,0,.25)";
+
+
+}else{
+
+
+header.style.background="#052612";
+
+
+header.style.boxShadow="none";
+
+
+}
+
+
+
+});
+
+
+
+
+
+// SCROLL SUAVE NOS LINKS
+
+
+document.querySelectorAll("nav a").forEach(link=>{
+
+
+link.addEventListener("click",(e)=>{
+
+
+e.preventDefault();
+
+
+const target = document.querySelector(
+link.getAttribute("href")
+);
+
+
+if(target){
+
+target.scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+
+});
+
+
+});
+
+
+
+
+
+// EFEITO DE CONTAGEM DOS NÚMEROS
+
+
+const counters = document.querySelectorAll(".numbers strong");
+
+
+counters.forEach(counter=>{
+
+
+let finalValue = counter.innerText;
+
+
+counter.innerText="0";
+
+
+
+let count=0;
+
+
+
+let interval=setInterval(()=>{
+
+
+count += Math.ceil(
+parseInt(finalValue) / 80
+);
+
+
+
+if(count >= parseInt(finalValue)){
+
+
+counter.innerText=finalValue;
+
+
+clearInterval(interval);
+
+
+}else{
+
+
+counter.innerText=count+"+";
+
+
+}
+
+
+
+},30);
+
+
+
 });
